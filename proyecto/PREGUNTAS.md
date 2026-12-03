@@ -19,3 +19,9 @@ Las decisiones técnicas de la primera sesión están en `tareas/T-002` y `tarea
 - **Opciones:** A) azul clásico B) amarillo dorado C) arcoíris
 - **Bloquea:** nada
 - **Estado:** abierta
+
+## Q-004 · Cómo se mueve Goku dentro de un lugar del mapa · 2026-12-03
+- **Contexto:** dentro de un capítulo (p. ej. montaña Paoz: bosque, río, cabaña), cómo avanza Goku y cómo aparecen los enemigos. · **Origen:** D-003
+- **Opciones:** A) tocar un punto y Goku camina solo B) caminar de lado con botones ◀ ▶ y saltar C) joystick en pantalla, vista desde arriba · ⭐ recomendada: B (combina con la batalla de lado y el horizontal)
+- **Bloquea:** nada en T-002/T-003 (la primera batalla empieza directo)
+- **Estado:** abierta

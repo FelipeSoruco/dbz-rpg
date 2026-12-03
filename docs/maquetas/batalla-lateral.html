@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta · batalla de lado</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; font-family: system-ui, sans-serif; color: #fff; }
+  .escena { position: absolute; inset: 0; background: linear-gradient(#5fb8ff 0%, #a9dcff 55%, #cfeeff 62%); }
+  .montes { position: absolute; left: 0; right: 0; bottom: 30%; height: 45%; }
+  .suelo { position: absolute; left: 0; right: 0; bottom: 0; height: 32%; background: linear-gradient(#7cc456, #4f9a36); }
+  .suelo::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: #3f7f2a; opacity: .5; }
+
+  .panel { position: absolute; top: 10px; width: 36%; background: rgba(0,0,0,.45); border-radius: 14px; padding: 8px 12px; }
+  .panel.izq { left: 12px; } .panel.der { right: 12px; text-align: right; }
+  .nombre { font-weight: 800; font-size: 17px; letter-spacing: .3px; }
+  .nombre small { font-weight: 600; opacity: .85; margin-left: 6px; }
+  .barra { height: 12px; border-radius: 8px; background: rgba(255,255,255,.25); margin-top: 6px; overflow: hidden; position: relative; }
+  .barra i { display: block; height: 100%; border-radius: 8px; }
+  .barra span { position: absolute; inset: 0; font-size: 10px; line-height: 12px; font-weight: 700; padding: 0 6px; }
+  .vida i { background: linear-gradient(90deg, #34d058, #7cf29a); }
+  .ki i { background: linear-gradient(90deg, #1e88ff, #7cd3ff); }
+  .der .vida i { margin-left: auto; background: linear-gradient(270deg, #ff4d4d, #ff9a7a); }
+
+  .goku { position: absolute; left: 9%; bottom: 14%; height: 58%; }
+  .dino { position: absolute; right: 7%; bottom: 13%; height: 66%; }
+  .rayo { position: absolute; left: 23.5%; right: 25%; bottom: 40%; height: 46px; border-radius: 30px;
+    background: radial-gradient(ellipse at center, #fff 0 25%, #8fe3ff 45%, #2a9dff 75%, rgba(42,157,255,0) 100%);
+    filter: drop-shadow(0 0 14px #49b6ff); }
+  .bola { position: absolute; left: 21%; bottom: 36%; width: 76px; height: 76px; border-radius: 50%;
+    background: radial-gradient(circle, #fff 0 30%, #9be6ff 50%, #2a9dff 75%, rgba(42,157,255,0) 100%);
+    filter: drop-shadow(0 0 18px #49b6ff); }
+  .golpe { position: absolute; right: 13%; bottom: 52%; font-size: 30px; font-weight: 900; color: #ffd84a;
+    -webkit-text-stroke: 2px #b24a00; transform: rotate(-8deg); text-shadow: 0 3px 0 #b24a00; }
+  .golpe small { display: block; font-size: 18px; color: #fff; -webkit-text-stroke: 1.5px #b24a00; }
+
+  .timing { position: absolute; left: 50%; transform: translateX(-50%); bottom: 92px; width: 40%; }
+  .timing p { margin: 0 0 4px; text-align: center; font-weight: 800; font-size: 14px; text-shadow: 0 2px 3px rgba(0,0,0,.5); }
+  .pista { position: relative; height: 18px; border-radius: 10px; background: rgba(0,0,0,.45); border: 2px solid #fff; overflow: hidden; }
+  .lleno { position: absolute; left: 0; top: 0; bottom: 0; width: 74%; background: linear-gradient(90deg, #1e88ff, #7cd3ff); }
+  .oro { position: absolute; left: 68%; width: 12%; top: 0; bottom: 0; background: rgba(255, 205, 40, .85); box-shadow: 0 0 10px #ffd84a; }
+  .aguja { position: absolute; left: 74%; top: -4px; bottom: -4px; width: 4px; background: #fff; box-shadow: 0 0 6px #fff; }
+
+  .botones { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 12px; }
+  .btn { min-width: 150px; height: 64px; border-radius: 18px; border: 3px solid rgba(255,255,255,.9);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 18px;
+    box-shadow: 0 5px 0 rgba(0,0,0,.35); }
+  .btn small { font-size: 11px; font-weight: 700; opacity: .9; }
+  .b1 { background: #ff7a1a; } .b2 { background: #8a4dff; } .b3 { background: #1e88ff; transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.35), 0 0 16px #7cd3ff; }
+</style></head>
+<body>
+<div class="escena">
+  <svg class="montes" viewBox="0 0 1000 300" preserveAspectRatio="none">
+    <path d="M0 300 L0 170 L120 60 L230 160 L330 40 L470 180 L560 90 L690 200 L800 70 L920 170 L1000 120 L1000 300 Z" fill="#6f9bc9"/>
+    <path d="M0 300 L0 220 L150 130 L280 230 L420 140 L560 240 L700 150 L860 240 L1000 180 L1000 300 Z" fill="#4f8a5a"/>
+  </svg>
+  <div class="suelo"></div>
+
+  <!-- Goku (dibujo provisional) -->
+  <svg class="goku" viewBox="0 0 130 170">
+    <g stroke="#2b1a10" stroke-width="2" stroke-linejoin="round">
+      <path d="M44 150 L40 118 L58 112 L64 150 Z" fill="#f57c00"/>
+      <path d="M70 150 L72 112 L88 116 L90 150 Z" fill="#f57c00"/>
+      <path d="M36 150 h30 v14 h-34 z" fill="#1e4fd8"/>
+      <path d="M68 150 h26 v14 h-30 z" fill="#1e4fd8"/>
+      <path d="M42 66 Q64 58 86 66 L90 116 Q64 122 40 116 Z" fill="#f57c00"/>
+      <path d="M58 66 L66 84 L74 66" fill="#1e4fd8"/>
+      <rect x="40" y="104" width="50" height="9" fill="#1e4fd8"/>
+      <path d="M80 72 L112 82 L110 94 L78 88 Z" fill="#f57c00"/>
+      <path d="M78 80 L114 96 L110 106 L76 94 Z" fill="#f57c00"/>
+      <circle cx="117" cy="90" r="7" fill="#f6c9a0"/>
+      <circle cx="115" cy="102" r="7" fill="#f6c9a0"/>
+      <rect x="104" y="80" width="7" height="14" fill="#1e4fd8" transform="rotate(16 107 87)"/>
+      <circle cx="66" cy="44" r="17" fill="#f6c9a0"/>
+      <path d="M48 40 L30 20 L50 26 L44 4 L60 20 L64 0 L72 20 L88 6 L84 26 L100 22 L84 38 Q80 30 66 32 Q54 30 48 40 Z" fill="#1a1a1a"/>
+    </g>
+    <path d="M70 44 l6 -2" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="74" cy="47" r="2.4" fill="#1a1a1a"/>
+    <path d="M70 55 q5 3 9 0" stroke="#8a3b2a" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </svg>
+
+  <div class="rayo"></div>
+  <div class="bola"></div>
+
+  <!-- Dinosaurio (dibujo provisional) -->
+  <svg class="dino" viewBox="0 0 220 200">
+    <g stroke="#1f3b17" stroke-width="3" stroke-linejoin="round">
+      <path d="M130 110 Q200 100 218 60 Q205 120 150 150 Z" fill="#5aa84a"/>
+      <path d="M110 150 L100 192 L126 192 L130 150 Z" fill="#4c9440"/>
+      <path d="M150 140 L150 192 L176 192 L170 135 Z" fill="#4c9440"/>
+      <ellipse cx="135" cy="118" rx="52" ry="44" fill="#5aa84a"/>
+      <ellipse cx="122" cy="130" rx="28" ry="24" fill="#cfe6a0"/>
+      <path d="M100 96 Q82 80 84 56 L110 64 Q118 86 120 96 Z" fill="#5aa84a"/>
+      <path d="M100 120 l-16 8 l4 6 l16 -6 z" fill="#5aa84a"/>
+      <path d="M84 56 Q60 34 20 44 Q6 50 8 62 L50 66 L8 72 Q14 90 40 88 Q80 86 104 72 Z" fill="#5aa84a"/>
+    </g>
+    <path d="M14 62 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6" stroke="#fff" stroke-width="3" fill="none"/>
+    <path d="M14 72 l6 -6 l6 6 l6 -6 l6 6" stroke="#fff" stroke-width="3" fill="none"/>
+    <circle cx="56" cy="50" r="6" fill="#fff" stroke="#1f3b17" stroke-width="2"/>
+    <circle cx="54" cy="51" r="3" fill="#1a1a1a"/>
+    <path d="M46 40 l18 4" stroke="#1f3b17" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="150" cy="100" r="6" fill="#3f7f34"/><circle cx="165" cy="118" r="5" fill="#3f7f34"/><circle cx="140" cy="88" r="4" fill="#3f7f34"/>
+  </svg>
+
+  <div class="golpe">¡CRÍTICO!<small>−48</small></div>
+
+  <div class="panel izq">
+    <div class="nombre">Goku <small>Nivel 3</small></div>
+    <div class="barra vida"><i style="width:72%"></i><span>Vida 54 / 75</span></div>
+    <div class="barra ki"><i style="width:40%"></i><span>Ki 20 / 50</span></div>
+  </div>
+  <div class="panel der">
+    <div class="nombre">Dinosaurio</div>
+    <div class="barra vida"><i style="width:35%"></i><span>Vida</span></div>
+  </div>
+
+  <div class="timing">
+    <p>¡Suelta en la zona dorada!</p>
+    <div class="pista"><div class="lleno"></div><div class="oro"></div><div class="aguja"></div></div>
+  </div>
+
+  <div class="botones">
+    <div class="btn b1">👊 Golpe<small>sin ki</small></div>
+    <div class="btn b2">⚡ Cargar ki<small>+15 ki</small></div>
+    <div class="btn b3">Kamehameha<small>30 ki · mantén pulsado</small></div>
+  </div>
+</div>
+</body></html>

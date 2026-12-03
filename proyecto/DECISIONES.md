@@ -2,6 +2,12 @@
 
 (La más reciente arriba. Se agregan al cerrar cada tarea.)
 
+## D-003 · 2026-12-03 · Perspectiva visual y orientación
+- **Decisión:** teléfono en horizontal; batallas de lado (Goku a la izquierda, enemigos a la derecha, como en la serie); entre capítulos, mapa ilustrado con puntos que se tocan.
+- **Motivo:** se parece al anime, sirve con imágenes oficiales tal cual y el horizontal luce la batalla de lado.
+- **Descartado:** batalla de frente (no se ve a Goku pelear); diagonal tipo Pokémon (faltan imágenes de espaldas); vertical (Felipe prefiere horizontal); mapa del mundo explorable (mucho trabajo para empezar).
+- **Origen:** conversación 2026-12-03 · maqueta `docs/maquetas/batalla-lateral.html`
+
 ## D-002 · 2026-12-03 · Configuración de Netlify en plan gratis
 - **Decisión:** variables `DATABASE_URL` y `SESSION_SECRET` como variables normales (no "secretas"); login de Netlify solo en versiones de prueba (como los demás sitios de Felipe); publicar desde la sesión con `npm run deploy` (`--no-build`: se compila antes).
 - **Motivo:** el plan gratis no permite elegir alcances, y una variable secreta los exige; el sitio heredó la protección "todo el sitio" de la cuenta, que impide entrar a los niños; la compilación de la CLI consulta un servicio de extensiones que el proxy de la sesión bloquea.
