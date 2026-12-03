@@ -1,7 +1,7 @@
 # T-002 · Etapa 1: base técnica (PWA, Netlify, Neon, login con perfil y PIN)
 
-**Tipo:** desarrollo · **Estado:** analizada
-**Depende de:** T-001 · **Dueño:** Claude
+**Tipo:** desarrollo · **Estado:** planificada
+**Depende de:** — · **Dueño:** Claude
 **Origen:** primera sesión, 2026-12-03 (roadmap, Etapa 1)
 
 ## Objetivo
@@ -14,7 +14,7 @@ Proyecto Vite + JS instalable como PWA, publicado en Netlify, con pantalla de in
 - ⚠️ Choques: ninguno.
 
 ## Decisiones
-- 1 · Publicación: A) desde la sesión con la CLI de Netlify B) enlazar GitHub para publicar con cada push ⭐ A → **pendiente**
-- 2 · PIN: A) cada niño crea su PIN la primera vez que entra B) Felipe da los PIN ⭐ A → **pendiente**
-- 3 · Sin conexión: A) se juega sin red y el progreso se sube al volver B) sin red solo abre, guardar exige red ⭐ A → **pendiente**
-- 4 · Teléfono(s) de prueba: iPhone / Android → **pendiente**
+- 1 · Publicación: A) desde la sesión con la CLI de Netlify B) enlazar GitHub para publicar con cada push ⭐ A → **elegida: A** (2026-12-03)
+- 2 · PIN: A) cada niño crea su PIN la primera vez que entra B) Felipe da los PIN ⭐ A → **elegida: A** (2026-12-03)
+- 3 · Sin conexión: A) se juega sin red y el progreso se sube al volver B) sin red solo abre, guardar exige red ⭐ A → **elegida: A** (2026-12-03)
+- 4 · Teléfono(s) de prueba: iPhone / Android → **elegido: Android** (instalar desde Chrome)

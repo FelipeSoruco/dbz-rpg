@@ -1,4 +1,4 @@
-# RPG Dragon Ball de Agustín y Marcel
+# dbz-rpg · RPG Dragon Ball de Agustín y Marcel
 
 Juego privado para la familia: un RPG por turnos que sigue la historia de Goku. El jugador siempre es Goku; los aliados se suman según avanza la historia (hasta 4 en batalla). Un solo jugador, un perfil por hijo (Agustín, Marcel) con su progreso por separado.
 Referencia completa (roadmap, sagas, capítulos, sistema de juego, ideas de batalla): `docs/roadmap.md`.

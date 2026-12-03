@@ -1,6 +1,6 @@
 # T-003 · Etapa 2: primera batalla Goku contra el dinosaurio, con experiencia y nivel
 
-**Tipo:** desarrollo · **Estado:** analizada
+**Tipo:** desarrollo · **Estado:** planificada
 **Depende de:** T-002 · **Dueño:** Claude
 **Origen:** primera sesión, 2026-12-03 (roadmap, Etapa 2 y capítulo 1: montaña Paoz)
 
