@@ -26,7 +26,7 @@ Referencia completa (roadmap, sagas, capítulos, sistema de juego, ideas de bata
 - Detalle de una tarea: proyecto/tareas/ · Cerradas: proyecto/archivo/
 - Código: `src/` (app), `netlify/functions/` (servidor: `salud`), `db/` (esquema), `content/` (JSON, pronto)
 - Comandos: `npm install` · `npm run dev` · `npm run build` · `npm run deploy` (publica en producción) · `DATABASE_URL=… npm run db:schema`
-- Servicios: sitio Netlify `dbz-rpg-3d3659` (https://dbz-rpg-3d3659.netlify.app, el enlace no se publica) · Neon `dbz-rpg` (calm-rice-63012394, us-east-2). Conexión a la base: API de Neon `connection_uri`, nunca impresa.
+- Servicios: sitio Netlify `dbz-rpg` (https://dbz-rpg.netlify.app) · Neon `dbz-rpg` (calm-rice-63012394, us-east-2). Conexión a la base: API de Neon `connection_uri`, nunca impresa.
 
 ## Estado actual
 @proyecto/ESTADO.md

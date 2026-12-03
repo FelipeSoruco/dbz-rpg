@@ -28,7 +28,7 @@ Proyecto Vite + JS instalable como PWA, publicado en Netlify, con pantalla de in
 ## Avance
 - 2026-12-03 · paso 1: proyecto Neon creado por API y esquema aplicado con `npm run db:schema` · verificado: la consulta devuelve agustin y marcel, nivel 1, sin PIN
 
-- 2026-12-03 · paso 2: sitio `dbz-rpg-3d3659`, variables cargadas por API, página provisional + función `salud` publicadas; login de Netlify limitado a pruebas (D-002) · verificado: `/api/salud` → `{"ok":true,"perfiles":2}` y página en vista Pixel 7 muestra "Conexión lista ✅"
+- 2026-12-03 · paso 2: sitio `dbz-rpg-3d3659` (renombrado `dbz-rpg`), variables cargadas por API, página provisional + función `salud` publicadas; login de Netlify limitado a pruebas (D-002) · verificado: `/api/salud` → `{"ok":true,"perfiles":2}` y página en vista Pixel 7 muestra "Conexión lista ✅"
 
 ## Tiempo
 - inicio 2026-12-03 14:58 UTC

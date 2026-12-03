@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "db:schema": "node db/aplicar-esquema.js",
-    "deploy": "npm run build && NODE_USE_ENV_PROXY=1 NETLIFY_AUTH_TOKEN=${NETLIFY_AUTH_TOKEN:-dummy-lo-pone-el-proxy} npx -y netlify-cli@27 deploy --prod --no-build --site dbz-rpg-3d3659 --dir dist --functions netlify/functions"
+    "deploy": "npm run build && NODE_USE_ENV_PROXY=1 NETLIFY_AUTH_TOKEN=${NETLIFY_AUTH_TOKEN:-dummy-lo-pone-el-proxy} npx -y netlify-cli@27 deploy --prod --no-build --site dbz-rpg --dir dist --functions netlify/functions"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2"
