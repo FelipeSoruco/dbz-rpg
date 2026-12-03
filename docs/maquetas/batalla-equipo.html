@@ -1,0 +1,112 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Maqueta · batalla con 4 guerreros</title>
+<link rel="stylesheet" href="_comun.css">
+<style>
+  .panel { position: absolute; top: 8px; background: rgba(0,0,0,.5); border-radius: 12px; padding: 5px 9px; font-size: 11px; font-weight: 800; }
+  .panel.eq { left: 8px; width: 230px; } .panel.en { right: 8px; width: 190px; }
+  .fila { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 6px; margin: 2px 0; padding: 1px 4px; border-radius: 6px; }
+  .fila.activa { background: rgba(255,216,74,.35); outline: 2px solid #ffd84a; }
+  .b { height: 6px; border-radius: 4px; background: rgba(255,255,255,.25); overflow: hidden; margin: 1px 0; }
+  .b i { display: block; height: 100%; }
+  .v i { background: #4ade80; } .k i { background: #38a3ff; } .r i { background: #ff6b6b; }
+  .turnos { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,.5); border-radius: 12px; padding: 4px 10px; font-size: 11px; font-weight: 800; display: flex; gap: 5px; align-items: center; }
+  .t { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; border: 2px solid #fff; }
+  .t.a { background: #f57c00; } .t.e { background: #c0392b; } .t.ya { outline: 3px solid #ffd84a; transform: scale(1.15); }
+  .pista { position: absolute; left: 50%; transform: translateX(-50%); bottom: 84px; background: rgba(0,0,0,.6); padding: 4px 12px; border-radius: 10px; font-weight: 800; font-size: 13px; white-space: nowrap; }
+  .botones { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; gap: 10px; }
+  .btn { min-width: 132px; height: 62px; border-radius: 16px; border: 3px solid rgba(255,255,255,.9); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; box-shadow: 0 5px 0 rgba(0,0,0,.35); }
+  .btn small { font-size: 10px; font-weight: 700; opacity: .9; }
+  .b1 { background: #ff7a1a; } .b2 { background: #8a4dff; } .b3 { background: #1e88ff; } .b4 { background: #16a34a; min-width: 100px; }
+</style></head><body>
+<svg class="mapa" id="escena" viewBox="0 0 915 412" preserveAspectRatio="xMidYMid slice"></svg>
+<div class="panel eq">
+  <div class="fila activa">Goku Nv 3<div><div class="b v"><i style="width:80%"></i></div><div class="b k"><i style="width:70%"></i></div></div></div>
+  <div class="fila">Krillin Nv 3<div><div class="b v"><i style="width:55%"></i></div><div class="b k"><i style="width:40%"></i></div></div></div>
+  <div class="fila">Yamcha Nv 2<div><div class="b v"><i style="width:90%"></i></div><div class="b k"><i style="width:30%"></i></div></div></div>
+  <div class="fila">Ten Shin Han<div><div class="b v"><i style="width:70%"></i></div><div class="b k"><i style="width:85%"></i></div></div></div>
+</div>
+<div class="turnos">Turnos:
+  <div class="t a ya">Go</div><div class="t e">Di</div><div class="t a">Kr</div><div class="t a">Ya</div><div class="t e">Pt</div><div class="t a">Te</div><div class="t e">Lo</div>
+</div>
+<div class="panel en">
+  <div class="fila">Dinosaurio<div class="b r"><i style="width:60%"></i></div></div>
+  <div class="fila">Pterodáctilo<div class="b r"><i style="width:85%"></i></div></div>
+  <div class="fila">Lobo<div class="b r"><i style="width:40%"></i></div></div>
+</div>
+<div class="pista">Turno de Goku · Elige un ataque y toca al enemigo 🎯</div>
+<div class="botones">
+  <div class="btn b1">👊 Golpe<small>sin ki</small></div>
+  <div class="btn b2">⚡ Cargar ki<small>+15 ki</small></div>
+  <div class="btn b3">Kamehameha<small>30 ki</small></div>
+  <div class="btn b4">🎒 Objeto<small>Semilla</small></div>
+</div>
+<script>
+const P = { piel: '#f6c9a0', borde: '#2b1a10' };
+// Guerrero de lado (provisional). pelo: 'goku' | 'calvo' | 'largo' | 'tres'
+function guerrero({ x, y, s, gi = '#f57c00', cinto = '#1e4fd8', pelo = 'goku', activo = false }) {
+  const pelos = {
+    goku: '<path d="M48 40 L30 20 L50 26 L44 4 L60 20 L64 0 L72 20 L88 6 L84 26 L100 22 L84 38 Q80 30 66 32 Q54 30 48 40 Z" fill="#1a1a1a"/>',
+    calvo: '<g fill="#2b1a10" stroke="none"><circle cx="60" cy="32" r="1.8"/><circle cx="66" cy="30" r="1.8"/><circle cx="72" cy="32" r="1.8"/><circle cx="60" cy="38" r="1.8"/><circle cx="66" cy="36" r="1.8"/><circle cx="72" cy="38" r="1.8"/></g>',
+    largo: '<path d="M48 44 Q44 20 66 24 Q90 22 86 40 L92 70 L80 60 L78 40 Q66 32 52 40 L50 66 L40 60 Z" fill="#1a1a1a"/>',
+    tres: '<ellipse cx="72" cy="38" rx="3" ry="2.4" fill="#fff" stroke="#2b1a10" stroke-width="1.5"/>',
+  };
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    ${activo ? '<ellipse cx="0" cy="0" rx="58" ry="15" fill="none" stroke="#ffd84a" stroke-width="5"/><polygon points="-14,-210 14,-210 0,-190" fill="#ffd84a" stroke="#b24a00" stroke-width="3"/>' : ''}
+    <ellipse cx="0" cy="0" rx="42" ry="10" fill="rgba(0,0,0,.25)"/>
+    <g transform="translate(-64 -166)" stroke="${P.borde}" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M44 150 L48 116 L62 114 L60 150 Z" fill="${gi}"/><path d="M68 150 L70 114 L86 116 L88 150 Z" fill="${gi}"/>
+      <path d="M38 150 h26 v14 h-30 z" fill="${cinto}"/><path d="M68 150 h26 v14 h-30 z" fill="${cinto}"/>
+      <path d="M42 66 Q64 58 86 66 L88 116 Q64 122 42 116 Z" fill="${gi}"/>
+      <path d="M58 66 L66 84 L74 66" fill="${cinto}"/><rect x="42" y="104" width="46" height="9" fill="${cinto}"/>
+      <path d="M80 72 L106 86 L100 96 L78 86 Z" fill="${gi}"/><circle cx="108" cy="92" r="7" fill="${P.piel}"/>
+      <path d="M48 72 L28 92 L36 98 L54 84 Z" fill="${gi}"/><circle cx="30" cy="98" r="7" fill="${P.piel}"/>
+      <circle cx="66" cy="44" r="17" fill="${P.piel}"/>${pelos[pelo]}
+    </g>
+    <circle cx="10" cy="-121" r="2.6" fill="#1a1a1a"/><path d="M4 -128 l8 -2" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>
+  </g>`;
+}
+function dino({ x, y, s, color = '#5aa84a', apuntado = false }) {
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    ${apuntado ? '<g stroke="#ff3b3b" stroke-width="6" fill="none"><circle cx="-30" cy="-110" r="70"/><line x1="-30" y1="-195" x2="-30" y2="-160"/><line x1="-30" y1="-60" x2="-30" y2="-25"/><line x1="-115" y1="-110" x2="-80" y2="-110"/><line x1="20" y1="-110" x2="55" y2="-110"/></g>' : ''}
+    <ellipse cx="20" cy="0" rx="80" ry="14" fill="rgba(0,0,0,.25)"/>
+    <g transform="translate(-110 -192)" stroke="#1f3b17" stroke-width="3" stroke-linejoin="round">
+      <path d="M130 110 Q200 100 218 60 Q205 120 150 150 Z" fill="${color}"/>
+      <path d="M110 150 L100 192 L126 192 L130 150 Z" fill="${color}"/><path d="M150 140 L150 192 L176 192 L170 135 Z" fill="${color}"/>
+      <ellipse cx="135" cy="118" rx="52" ry="44" fill="${color}"/><ellipse cx="122" cy="130" rx="28" ry="24" fill="#cfe6a0"/>
+      <path d="M100 96 Q82 80 84 56 L110 64 Q118 86 120 96 Z" fill="${color}"/>
+      <path d="M84 56 Q60 34 20 44 Q6 50 8 62 L50 66 L8 72 Q14 90 40 88 Q80 86 104 72 Z" fill="${color}"/>
+      <circle cx="56" cy="50" r="6" fill="#fff"/>
+    </g></g>`;
+}
+function ptero({ x, y, s }) {
+  return `<g transform="translate(${x} ${y}) scale(${s})" stroke="#5b2a12" stroke-width="3" stroke-linejoin="round">
+    <ellipse cx="0" cy="130" rx="40" ry="8" fill="rgba(0,0,0,.18)" stroke="none"/>
+    <path d="M0 0 L-90 -40 L-60 10 Z" fill="#c76b3b"/><path d="M10 0 L100 -50 L70 12 Z" fill="#b85c2e"/>
+    <ellipse cx="5" cy="5" rx="26" ry="16" fill="#d9824a"/>
+    <path d="M-18 -2 L-70 6 L-20 12 Z" fill="#e8a16b"/><path d="M-10 -8 L10 -34 L6 -6 Z" fill="#d9824a"/>
+    <circle cx="-14" cy="0" r="3.5" fill="#fff" stroke="none"/></g>`;
+}
+function lobo({ x, y, s }) {
+  return `<g transform="translate(${x} ${y}) scale(${s})" stroke="#2a2a35" stroke-width="3" stroke-linejoin="round">
+    <ellipse cx="10" cy="0" rx="60" ry="10" fill="rgba(0,0,0,.25)" stroke="none"/>
+    <path d="M50 -60 Q90 -70 96 -100 Q100 -60 60 -45 Z" fill="#8c8ea3"/>
+    <rect x="-30" y="-40" width="12" height="40" fill="#7b7d92"/><rect x="34" y="-40" width="12" height="40" fill="#7b7d92"/>
+    <ellipse cx="10" cy="-58" rx="50" ry="26" fill="#8c8ea3"/>
+    <path d="M-30 -70 L-78 -66 L-74 -54 L-34 -46 Z" fill="#8c8ea3"/><path d="M-36 -78 L-30 -102 L-18 -76 Z" fill="#8c8ea3"/>
+    <circle cx="-46" cy="-66" r="3.5" fill="#ffe14d" stroke="none"/></g>`;
+}
+document.getElementById('escena').innerHTML = `
+  <defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb8ff"/><stop offset="1" stop-color="#cfeeff"/></linearGradient>
+  <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fcf62"/><stop offset="1" stop-color="#4f9a36"/></linearGradient></defs>
+  <rect width="915" height="412" fill="url(#c)"/>
+  <path d="M0 220 L120 110 L230 200 L340 90 L480 210 L570 130 L700 220 L810 100 L915 190 L915 240 L0 240 Z" fill="#6f9bc9"/>
+  <rect x="0" y="232" width="915" height="180" fill="url(#s)"/>
+  ${guerrero({ x: 205, y: 262, s: .46, gi: '#2f8a3a', cinto: '#1a1a1a', pelo: 'tres' })}
+  ${guerrero({ x: 120, y: 290, s: .5, gi: '#f57c00', cinto: '#1e4fd8', pelo: 'largo' })}
+  ${guerrero({ x: 255, y: 318, s: .52, gi: '#f57c00', cinto: '#1e4fd8', pelo: 'calvo' })}
+  ${guerrero({ x: 150, y: 360, s: .58, pelo: 'goku', activo: true })}
+  ${ptero({ x: 720, y: 160, s: .62 })}
+  ${dino({ x: 650, y: 330, s: .58, apuntado: true })}
+  ${lobo({ x: 820, y: 300, s: .62 })}
+`;
+</script>
+</body></html>
