@@ -2,6 +2,13 @@
 
 (La más reciente arriba. Se agregan al cerrar cada tarea.)
 
+## D-002 · 2026-12-03 · Configuración de Netlify en plan gratis
+- **Decisión:** variables `DATABASE_URL` y `SESSION_SECRET` como variables normales (no "secretas"); login de Netlify solo en versiones de prueba (como los demás sitios de Felipe); publicar desde la sesión con `npm run deploy` (`--no-build`: se compila antes).
+- **Motivo:** el plan gratis no permite elegir alcances, y una variable secreta los exige; el sitio heredó la protección "todo el sitio" de la cuenta, que impide entrar a los niños; la compilación de la CLI consulta un servicio de extensiones que el proxy de la sesión bloquea.
+- **Descartado:** variables secretas (de pago); login de Netlify en producción (los niños no tienen cuenta).
+- **Nota:** las variables solo las ven las funciones y quien entra al panel de Netlify; nunca llegan al teléfono (comprobado: `dist/` sin credenciales).
+- **Origen:** T-002 paso 2
+
 ## D-001 · 2026-12-03 · Se permiten imágenes y sonidos oficiales de la serie
 - **Decisión:** retirar R-003; usar material propio y oficial de Dragon Ball (R-009).
 - **Motivo:** juego privado para la familia y algunos amigos, sin comercializar; Felipe asume el riesgo.
