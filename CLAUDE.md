@@ -3,7 +3,7 @@
 Juego privado para la familia: un RPG por turnos que sigue la historia de Goku. El jugador siempre es Goku; los aliados se suman según avanza la historia (hasta 4 en batalla). Un solo jugador, un perfil por hijo (Agustín, Marcel) con su progreso por separado.
 Referencia completa (roadmap, sagas, capítulos, sistema de juego, ideas de batalla): `docs/roadmap.md`.
 **Plataforma:** teléfono Android **en horizontal** primero (PWA instalable, táctil, juega sin conexión). Debe verse bien también en PC.
-**Vista:** batallas de lado, como en la serie · entre capítulos, mapa ilustrado con puntos (D-003) · maqueta: `docs/maquetas/batalla-lateral.png`
+**Vista:** batallas de lado, como en la serie (D-003) · entre capítulos, mapa ilustrado con puntos (D-003) · dentro de cada lugar, vista desde arriba en ángulo con joystick y el equipo en fila (D-004) · maquetas en `docs/maquetas/`
 **Rama de memoria:** main
 **Llaves de Claude:** Netlify y Neon ya están conectados en las sesiones de Claude Code web (el proxy pone las credenciales; Claude nunca ve el valor). Sin llaves en el repositorio.
 

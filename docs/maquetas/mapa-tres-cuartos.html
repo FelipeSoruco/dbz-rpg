@@ -1,0 +1,89 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Maqueta · mapa desde arriba en ángulo</title>
+<link rel="stylesheet" href="_comun.css"></head><body>
+<svg class="mapa" id="escena" viewBox="0 0 915 412" preserveAspectRatio="xMidYMid slice"></svg>
+<div class="chip">Montaña Paoz<small>Bosque · desde arriba en ángulo</small></div>
+<div class="mini">Goku · Nivel 3<div class="barra vida"><i></i></div><div class="barra ki"><i></i></div></div>
+<div class="etq">↗ en diagonal</div>
+<div class="joy"><div class="flechita"></div><div class="pomo"></div></div>
+<div class="acc acc2">Menú</div>
+<div class="acc">¡Acción!</div>
+<div class="titulo">Desde arriba en ángulo · el equipo sigue a Goku</div>
+<script>
+const borde = '#2b1a10', piel = '#f6c9a0';
+function guerrero({ x, y, s, gi = '#f57c00', cinto = '#1e4fd8', pelo = 'goku', paso = 0 }) {
+  const pelos = {
+    goku: '<path d="M48 40 L30 20 L50 26 L44 4 L60 20 L64 0 L72 20 L88 6 L84 26 L100 22 L84 38 Q80 30 66 32 Q54 30 48 40 Z" fill="#1a1a1a"/>',
+    calvo: '<g fill="#2b1a10" stroke="none"><circle cx="60" cy="32" r="1.8"/><circle cx="66" cy="30" r="1.8"/><circle cx="72" cy="32" r="1.8"/><circle cx="60" cy="38" r="1.8"/><circle cx="66" cy="36" r="1.8"/><circle cx="72" cy="38" r="1.8"/></g>',
+    largo: '<path d="M48 44 Q44 20 66 24 Q90 22 86 40 L92 70 L80 60 L78 40 Q66 32 52 40 L50 66 L40 60 Z" fill="#1a1a1a"/>',
+    tres: '<ellipse cx="72" cy="38" rx="3" ry="2.4" fill="#fff" stroke="#2b1a10" stroke-width="1.5"/>',
+  };
+  const a = paso ? 14 : -14; // piernas en paso de caminar
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <ellipse cx="0" cy="0" rx="40" ry="11" fill="rgba(0,0,0,.25)"/>
+    <g transform="translate(-64 -166)" stroke="${borde}" stroke-width="3" stroke-linejoin="round">
+      <g transform="rotate(${a} 54 116)"><path d="M46 150 L48 116 L62 114 L62 150 Z" fill="${gi}"/><path d="M40 150 h26 v14 h-30 z" fill="${cinto}"/></g>
+      <g transform="rotate(${-a} 76 116)"><path d="M68 150 L70 114 L84 116 L86 150 Z" fill="${gi}"/><path d="M68 150 h26 v14 h-30 z" fill="${cinto}"/></g>
+      <path d="M42 66 Q64 58 86 66 L88 116 Q64 122 42 116 Z" fill="${gi}"/>
+      <path d="M58 66 L66 84 L74 66" fill="${cinto}"/><rect x="42" y="104" width="46" height="9" fill="${cinto}"/>
+      <g transform="rotate(${-a} 82 72)"><path d="M80 70 L92 104 L84 106 L76 78 Z" fill="${gi}"/><circle cx="89" cy="110" r="7" fill="${piel}"/></g>
+      <g transform="rotate(${a} 48 72)"><path d="M48 70 L40 104 L48 106 L54 78 Z" fill="${gi}"/><circle cx="43" cy="110" r="7" fill="${piel}"/></g>
+      <circle cx="66" cy="44" r="17" fill="${piel}"/>${pelos[pelo]}
+    </g>
+    <circle cx="10" cy="-121" r="2.6" fill="#1a1a1a"/>
+  </g>`;
+}
+function arbol(x, y, r = 34) {
+  return `<g transform="translate(${x} ${y})">
+    <ellipse cx="8" cy="0" rx="${r}" ry="${r * .35}" fill="rgba(0,0,0,.22)"/>
+    <rect x="-7" y="-${r * .9}" width="14" height="${r * .9}" fill="#6b4423" stroke="#3d2412" stroke-width="2"/>
+    <circle cx="0" cy="-${r * 1.5}" r="${r}" fill="#2f7d32" stroke="#1d4f20" stroke-width="2"/>
+    <circle cx="-${r * .3}" cy="-${r * 1.8}" r="${r * .5}" fill="#43a047"/></g>`;
+}
+function cabana(x, y) {
+  return `<g transform="translate(${x} ${y})" stroke="#4a210e" stroke-width="3" stroke-linejoin="round">
+    <ellipse cx="10" cy="4" rx="80" ry="16" fill="rgba(0,0,0,.2)" stroke="none"/>
+    <rect x="-60" y="-56" width="120" height="56" fill="#c98b52"/>
+    <path d="M-72 -50 L-50 -112 L50 -112 L72 -50 Z" fill="#b5532f"/>
+    <line x1="-58" y1="-81" x2="58" y2="-81" stroke="#8e3b1f" stroke-width="2"/>
+    <rect x="-14" y="-38" width="28" height="38" fill="#6b3b14"/>
+    <rect x="22" y="-42" width="24" height="20" fill="#9fd3ff"/><rect x="-46" y="-42" width="24" height="20" fill="#9fd3ff"/></g>`;
+}
+function dino(x, y, s) {
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <ellipse cx="20" cy="0" rx="80" ry="16" fill="rgba(0,0,0,.25)"/>
+    <g transform="translate(-110 -192)" stroke="#1f3b17" stroke-width="4" stroke-linejoin="round">
+      <path d="M130 110 Q200 100 218 60 Q205 120 150 150 Z" fill="#5aa84a"/>
+      <path d="M110 150 L100 192 L126 192 L130 150 Z" fill="#4c9440"/><path d="M150 140 L150 192 L176 192 L170 135 Z" fill="#4c9440"/>
+      <ellipse cx="135" cy="118" rx="52" ry="44" fill="#5aa84a"/><ellipse cx="122" cy="130" rx="28" ry="24" fill="#cfe6a0"/>
+      <path d="M100 96 Q82 80 84 56 L110 64 Q118 86 120 96 Z" fill="#5aa84a"/>
+      <path d="M84 56 Q60 34 20 44 Q6 50 8 62 L50 66 L8 72 Q14 90 40 88 Q80 86 104 72 Z" fill="#5aa84a"/>
+      <circle cx="56" cy="50" r="6" fill="#fff"/></g></g>`;
+}
+// Elementos con su "y" de apoyo: se dibujan de atrás (y chica) hacia adelante (y grande).
+const cosas = [
+  [70, arbol(60, 70, 30)], [95, arbol(185, 95, 36)], [60, arbol(330, 60, 26)], [150, arbol(445, 150, 22)],
+  [118, cabana(785, 118)],
+  [395, arbol(110, 395, 40)], [420, arbol(500, 420, 38)], [372, arbol(880, 372, 36)],
+  [215, guerrero({ x: 540, y: 215, s: .36, pelo: 'goku', paso: 1 })],
+  [248, guerrero({ x: 480, y: 248, s: .36, pelo: 'calvo', paso: 0 })],
+  [281, guerrero({ x: 420, y: 281, s: .36, pelo: 'largo', paso: 1 })],
+  [314, guerrero({ x: 360, y: 314, s: .36, gi: '#2f8a3a', cinto: '#1a1a1a', pelo: 'tres', paso: 0 })],
+  [300, dino(690, 300, .42)],
+].sort((p, q) => p[0] - q[0]).map((p) => p[1]).join('');
+document.getElementById('escena').innerHTML = `
+  <rect width="915" height="412" fill="#78c25a"/>
+  <g fill="#6ab34e"><ellipse cx="120" cy="250" rx="70" ry="30"/><ellipse cx="420" cy="80" rx="80" ry="28"/><ellipse cx="760" cy="250" rx="70" ry="26"/></g>
+  <path d="M -20 390 C 160 370, 260 320, 380 300 S 560 220, 640 190 S 760 170, 940 150" stroke="#e2c98f" stroke-width="54" fill="none" stroke-linecap="round"/>
+  <path d="M 600 -20 C 640 60, 600 120, 640 170 S 720 260, 700 440" stroke="#2f8fe0" stroke-width="54" fill="none"/>
+  <path d="M 600 -20 C 640 60, 600 120, 640 170 S 720 260, 700 440" stroke="#6cc0ff" stroke-width="24" fill="none" opacity=".6"/>
+  <g transform="translate(650 186) rotate(-14)"><rect x="-46" y="-26" width="92" height="52" fill="#9b6a3c" stroke="#5b3a1c" stroke-width="3"/>
+    <g stroke="#5b3a1c" stroke-width="2"><line x1="-28" y1="-26" x2="-28" y2="26"/><line x1="-9" y1="-26" x2="-9" y2="26"/><line x1="10" y1="-26" x2="10" y2="26"/><line x1="28" y1="-26" x2="28" y2="26"/></g>
+    <rect x="-46" y="20" width="92" height="8" fill="#6b4423"/></g>
+  <g fill="#9aa0a6" stroke="#5f6368" stroke-width="2"><ellipse cx="270" cy="230" rx="16" ry="9"/><ellipse cx="560" cy="300" rx="22" ry="11"/></g>
+  <g fill="rgba(255,255,255,.75)"><circle cx="315" cy="338" r="3"/><circle cx="300" cy="346" r="3"/><circle cx="285" cy="354" r="3"/></g>
+  ${cosas}
+  <text x="676" y="232" text-anchor="middle" font-size="30" font-weight="900" fill="#ffd84a" stroke="#b24a00" stroke-width="1.5">!</text>
+  <g font-size="11" font-weight="800" fill="#fff" stroke="rgba(0,0,0,.55)" stroke-width="3" paint-order="stroke" text-anchor="middle">
+    <text x="540" y="140">Goku</text><text x="480" y="173">Krillin</text><text x="420" y="206">Yamcha</text><text x="360" y="239">Ten Shin Han</text></g>`;
+</script>
+</body></html>

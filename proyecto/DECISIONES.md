@@ -2,6 +2,13 @@
 
 (La más reciente arriba. Se agregan al cerrar cada tarea.)
 
+## D-004 · 2026-12-03 · Movimiento dentro de los lugares del mapa
+- **Decisión:** vista desde arriba en ángulo (tres cuartos: se ve el cuerpo entero y el frente de casas y árboles), movimiento libre con joystick en cualquier dirección (también diagonal), y el equipo camina en fila detrás de Goku.
+- **Motivo:** elección de Felipe tras ver las maquetas; da sensación de explorar un mundo.
+- **Descartado:** vista cenital pura (solo se ve la cabeza); de lado con profundidad (recomendada por Claude, menos exploración); tocar para caminar.
+- **Implica:** cada personaje necesita imágenes caminando de frente, de espaldas y de lado (izquierda = derecha volteada); la batalla sigue de lado (D-003), con transición al tocar a un enemigo.
+- **Origen:** Q-004 · maqueta `docs/maquetas/mapa-tres-cuartos.png`
+
 ## D-003 · 2026-12-03 · Perspectiva visual y orientación
 - **Decisión:** teléfono en horizontal; batallas de lado (Goku a la izquierda, enemigos a la derecha, como en la serie); entre capítulos, mapa ilustrado con puntos que se tocan.
 - **Motivo:** se parece al anime, sirve con imágenes oficiales tal cual y el horizontal luce la batalla de lado.
