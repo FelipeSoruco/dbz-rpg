@@ -1,6 +1,6 @@
 # Estado — actualizado 2026-12-03
 
-**En curso:** nada en curso · T-002 y T-003 planificadas; se programan con Agustín y Marcel en la próxima sesión
+**En curso:** T-002 · paso 1/4 hecho (Neon) · siguiente: paso 2, Netlify (sin los niños); pasos 3–4 y T-003, con ellos
 **Rama del trabajo:** main (GitHub: FelipeSoruco/dbz-rpg)
 **🧪 Pruebas pendientes:** ninguna
 **Bloqueos / preguntas urgentes:** ninguno · Q-001 a Q-003 se eligen con los niños en la sesión

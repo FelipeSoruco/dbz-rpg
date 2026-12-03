@@ -2,5 +2,5 @@
 
 | ID | Tipo | Título | Estado | Depende de | Dueño |
 |---|---|---|---|---|---|
-| T-002 | desarrollo | Etapa 1: base técnica (PWA, Netlify, Neon, login con perfil y PIN) | planificada | — | Claude |
+| T-002 | desarrollo | Etapa 1: base técnica (PWA, Netlify, Neon, login con perfil y PIN) | en ejecución (paso 1/4) | — | Claude |
 | T-003 | desarrollo | Etapa 2: primera batalla Goku contra el dinosaurio, con experiencia y nivel | planificada | T-002 | Claude |
