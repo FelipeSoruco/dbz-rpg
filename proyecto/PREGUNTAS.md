@@ -1,6 +1,6 @@
 # Preguntas abiertas
 
-Las decisiones técnicas de la primera sesión están en `tareas/T-002` y `tareas/T-003`. Aquí, las creativas para los niños.
+Las decisiones técnicas de la primera sesión están en `tareas/T-002` y `tareas/T-003`. Aquí, las creativas: se eligen **con los niños en la sesión** (Felipe prepara, ellos deciden).
 
 ## Q-001 · Nombre del juego (pantalla de inicio e ícono) · 2026-12-03
 - **Contexto:** sale en la pantalla de inicio y bajo el ícono del teléfono. · **Origen:** T-002
@@ -10,7 +10,7 @@ Las decisiones técnicas de la primera sesión están en `tareas/T-002` y `tarea
 
 ## Q-002 · Cómo se ve el dinosaurio · 2026-12-03
 - **Contexto:** el enemigo de la primera batalla (montaña Paoz); cómo se ve hasta que lo dibujen ellos. Provisional: emoji 🦖. · **Origen:** T-003
-- **Opciones:** A) emoji 🦖 grande B) dinosaurio de formas verde C) dinosaurio de formas morado con manchas
+- **Opciones:** uno de los dinosaurios de los primeros capítulos de la serie (imagen oficial), elegido con los niños. Si aún no hay imagen: emoji 🦖.
 - **Bloquea:** nada
 - **Estado:** abierta
 

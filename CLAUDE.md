@@ -18,7 +18,7 @@ Referencia completa (roadmap, sagas, capítulos, sistema de juego, ideas de bata
 - Vite + JavaScript sin framework. Pantallas con HTML/CSS/SVG (sin canvas). PWA con service worker.
 - Contenido separado del motor: capítulos, enemigos, técnicas y diálogos en JSON (`content/`). Sumar una saga = sumar JSON, no tocar el motor.
 - Progreso en Neon (Postgres) a través de Netlify Functions (`netlify/functions/`). Credenciales solo en variables de entorno de Netlify.
-- Imágenes: solo placeholders propios (formas, emojis, SVG). Nunca imágenes oficiales de la serie. Después: dibujos de los niños.
+- Imágenes y sonidos: propios (dibujos de los niños, formas, emojis) y oficiales de la serie (R-009). Mientras no estén, placeholders.
 
 ## Dónde buscar
 - Tareas abiertas: proyecto/TAREAS.md · Preguntas: proyecto/PREGUNTAS.md
